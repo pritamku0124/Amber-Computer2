@@ -1,0 +1,2 @@
+# Extra dependency for PostgreSQL (installed in the Docker image; not needed for local SQLite).
+psycopg[binary]>=3.2

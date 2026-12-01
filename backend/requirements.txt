@@ -1,0 +1,32 @@
+# Web API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9      # file uploads in FastAPI
+
+# Data validation & settings
+pydantic>=2.8
+pydantic-settings>=2.4
+
+# Database
+# NOTE (Windows Smart App Control): install SQLAlchemy as pure Python —
+# scripts/setup.ps1 does this with DISABLE_SQLALCHEMY_CEXT=1 --no-binary sqlalchemy
+sqlalchemy>=2.0
+alembic>=1.13
+
+# HTTP client (source connectors, LLM calls)
+httpx>=0.27
+
+# Document processing
+pypdf>=5.0                   # PDF text extraction (pure Python, page-level text)
+# pymupdf is optional and faster, but its native DLL is blocked by Windows
+# Smart App Control on the dev machine. Code uses it only if importable.
+openpyxl>=3.1                # Excel quotations
+
+# Optional LLM provider (only used when LLM_PROVIDER=anthropic and a key is set)
+anthropic>=2.0
+
+# MCP server (official Python SDK)
+mcp>=1.2
+
+# Testing
+pytest>=8.0

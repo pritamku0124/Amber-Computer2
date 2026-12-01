@@ -1,0 +1,171 @@
+{
+  "_notice": "SYNTHETIC SAMPLE DATA. All manufacturers, suppliers, models, prices and URLs are fictional and were written by hand for demos and tests. URLs use the reserved .invalid domain. See sample_data/README.md.",
+  "suppliers": [
+    {
+      "key": "buildmart",
+      "name": "BuildMart Supplies (sample)",
+      "gstin": "29ABCDE1234F1ZW",
+      "location": "Bengaluru, Karnataka",
+      "website": "https://buildmart.sample.invalid",
+      "source": {"type": "supplier_website", "url": "https://buildmart.sample.invalid/about", "excerpt": "BuildMart Supplies - GSTIN 29ABCDE1234F1ZW"}
+    },
+    {
+      "key": "prosite",
+      "name": "ProSite Traders (sample)",
+      "gstin": "27PQRST5678K1Z2",
+      "location": "Pune, Maharashtra",
+      "website": "https://prosite.sample.invalid",
+      "source": {"type": "supplier_website", "url": "https://prosite.sample.invalid/contact", "excerpt": "ProSite Traders, Pune"}
+    },
+    {
+      "key": "quickair",
+      "name": "QuickAir Distributors (sample)",
+      "location": "Chennai, Tamil Nadu",
+      "website": "https://quickair.sample.invalid",
+      "source": {"type": "supplier_website", "url": "https://quickair.sample.invalid/", "excerpt": "QuickAir Distributors - fans and ventilation"}
+    }
+  ],
+  "products": [
+    {
+      "_scenario": "Conflicting power rating: supplier page 75 W vs manufacturer datasheet 90 W. Stale price from ProSite. Unknown delivery charge.",
+      "manufacturer": "Ventrix Demo Industries (sample)",
+      "model": "FAN-500",
+      "name": "Ventrix FAN-500 Industrial Wall Fan 500 mm",
+      "category": "industrial fan",
+      "datasheet_url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf",
+      "sources": [
+        {"type": "manufacturer_datasheet", "url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf", "page": 1, "excerpt": "FAN-500 Industrial Wall Fan - Technical Data"},
+        {"type": "supplier_website", "url": "https://buildmart.sample.invalid/p/ventrix-fan-500", "excerpt": "Ventrix FAN-500 wall fan"}
+      ],
+      "specs": [
+        {"name": "power", "value_raw": "75 W", "value_numeric": 75, "unit": "W",
+         "source": {"type": "supplier_website", "url": "https://buildmart.sample.invalid/p/ventrix-fan-500", "excerpt": "Power: 75 W"}},
+        {"name": "power", "value_raw": "90 W", "value_numeric": 90, "unit": "W",
+         "source": {"type": "manufacturer_datasheet", "url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf", "page": 2, "excerpt": "Rated power: 90 W"}},
+        {"name": "sweep_size", "value_raw": "500 mm", "value_numeric": 500, "unit": "mm",
+         "source": {"type": "manufacturer_datasheet", "url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf", "page": 2, "excerpt": "Sweep: 500 mm"}},
+        {"name": "speed", "value_raw": "1400 rpm", "value_numeric": 1400, "unit": "rpm",
+         "source": {"type": "manufacturer_datasheet", "url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf", "page": 2, "excerpt": "Speed: 1400 rpm"}},
+        {"name": "air_delivery", "value_raw": "95 CMM", "value_numeric": 95, "unit": "CMM",
+         "source": {"type": "manufacturer_datasheet", "url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf", "page": 2, "excerpt": "Air delivery: 95 CMM"}},
+        {"name": "energy_star_rating", "value_raw": "5 Star", "value_numeric": 5, "unit": "star",
+         "source": {"type": "manufacturer_datasheet", "url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf", "page": 1, "excerpt": "BEE 5 Star rated"}},
+        {"name": "warranty_months", "value_raw": "3 years", "value_numeric": 36, "unit": "months",
+         "source": {"type": "manufacturer_datasheet", "url": "https://ventrix.sample.invalid/datasheets/fan-500.pdf", "page": 3, "excerpt": "Warranty: 3 years from date of invoice"}}
+      ],
+      "quotations": [
+        {"supplier": "buildmart", "unit_price": 1850, "price_includes_tax": false, "tax_rate_percent": 18,
+         "discount_percent": 2, "delivery_charge": 2500, "delivery_days": 10, "warranty_months": 36,
+         "available_quantity": 400, "observed_at": "2026-11-20T10:00:00+00:00",
+         "source": {"type": "supplier_website", "url": "https://buildmart.sample.invalid/p/ventrix-fan-500", "excerpt": "Price: Rs. 1,850 + GST; delivery Rs. 2,500 per order", "retrieved_at": "2026-11-20T10:00:00+00:00"}},
+        {"supplier": "prosite", "unit_price": 1790, "price_includes_tax": false, "tax_rate_percent": 18,
+         "delivery_days": 21, "warranty_months": 36, "observed_at": "2026-09-15T09:30:00+00:00",
+         "source": {"type": "supplier_website", "url": "https://prosite.sample.invalid/fans/fan-500", "excerpt": "Ventrix FAN-500 Rs. 1,790 + GST", "retrieved_at": "2026-09-15T09:30:00+00:00"}}
+      ]
+    },
+    {
+      "_scenario": "Cheap but only 4-star and 2-year warranty: must be rejected for a 5-star / 3-year requirement.",
+      "manufacturer": "Zephora Demo Motors (sample)",
+      "model": "BL-IF450",
+      "name": "Zephora BL-IF450 Industrial Pedestal Fan 450 mm",
+      "category": "industrial fan",
+      "sources": [
+        {"type": "manufacturer_website", "url": "https://zephora.sample.invalid/products/bl-if450", "excerpt": "BL-IF450 pedestal fan"}
+      ],
+      "specs": [
+        {"name": "power", "value_raw": "110 W", "value_numeric": 110, "unit": "W",
+         "source": {"type": "manufacturer_website", "url": "https://zephora.sample.invalid/products/bl-if450", "excerpt": "Power: 110 W"}},
+        {"name": "sweep_size", "value_raw": "450 mm", "value_numeric": 450, "unit": "mm",
+         "source": {"type": "manufacturer_website", "url": "https://zephora.sample.invalid/products/bl-if450", "excerpt": "Sweep: 450 mm"}},
+        {"name": "energy_star_rating", "value_raw": "4 Star", "value_numeric": 4, "unit": "star",
+         "source": {"type": "manufacturer_website", "url": "https://zephora.sample.invalid/products/bl-if450", "excerpt": "Energy rating: 4 Star"}},
+        {"name": "warranty_months", "value_raw": "2 years", "value_numeric": 24, "unit": "months",
+         "source": {"type": "manufacturer_website", "url": "https://zephora.sample.invalid/products/bl-if450", "excerpt": "Warranty: 2 years"}}
+      ],
+      "quotations": [
+        {"supplier": "quickair", "unit_price": 1450, "price_includes_tax": true, "tax_rate_percent": 18,
+         "delivery_charge": 0, "delivery_days": 7, "warranty_months": 24, "observed_at": "2026-11-25T12:00:00+00:00",
+         "source": {"type": "supplier_website", "url": "https://quickair.sample.invalid/bl-if450", "excerpt": "Rs. 1,450 incl. GST, free delivery", "retrieved_at": "2026-11-25T12:00:00+00:00"}}
+      ]
+    },
+    {
+      "_scenario": "Excellent specs (5-star, 5-year warranty) but over a Rs. 2,000/unit budget.",
+      "manufacturer": "Galeon Demo Air Systems (sample)",
+      "model": "KX-600",
+      "name": "Galeon KX-600 Heavy Duty Industrial Exhaust Fan 600 mm",
+      "category": "industrial fan",
+      "datasheet_url": "https://galeon.sample.invalid/docs/kx-600.pdf",
+      "sources": [
+        {"type": "manufacturer_datasheet", "url": "https://galeon.sample.invalid/docs/kx-600.pdf", "page": 1, "excerpt": "KX-600 Heavy Duty Exhaust Fan"}
+      ],
+      "specs": [
+        {"name": "power", "value_raw": "120 W", "value_numeric": 120, "unit": "W",
+         "source": {"type": "manufacturer_datasheet", "url": "https://galeon.sample.invalid/docs/kx-600.pdf", "page": 1, "excerpt": "Input power: 120 W"}},
+        {"name": "sweep_size", "value_raw": "600 mm", "value_numeric": 600, "unit": "mm",
+         "source": {"type": "manufacturer_datasheet", "url": "https://galeon.sample.invalid/docs/kx-600.pdf", "page": 1, "excerpt": "Sweep: 600 mm"}},
+        {"name": "air_delivery", "value_raw": "140 CMM", "value_numeric": 140, "unit": "CMM",
+         "source": {"type": "manufacturer_datasheet", "url": "https://galeon.sample.invalid/docs/kx-600.pdf", "page": 1, "excerpt": "Air delivery: 140 CMM"}},
+        {"name": "energy_star_rating", "value_raw": "5 Star", "value_numeric": 5, "unit": "star",
+         "source": {"type": "manufacturer_datasheet", "url": "https://galeon.sample.invalid/docs/kx-600.pdf", "page": 1, "excerpt": "BEE 5 Star"}},
+        {"name": "warranty_months", "value_raw": "5 years", "value_numeric": 60, "unit": "months",
+         "source": {"type": "manufacturer_datasheet", "url": "https://galeon.sample.invalid/docs/kx-600.pdf", "page": 2, "excerpt": "Warranty: 5 years on motor"}}
+      ],
+      "quotations": [
+        {"supplier": "buildmart", "unit_price": 2350, "price_includes_tax": false, "tax_rate_percent": 18,
+         "delivery_charge": 2500, "delivery_days": 14, "warranty_months": 60, "observed_at": "2026-11-22T08:00:00+00:00",
+         "source": {"type": "supplier_website", "url": "https://buildmart.sample.invalid/p/galeon-kx-600", "excerpt": "Rs. 2,350 + GST", "retrieved_at": "2026-11-22T08:00:00+00:00"}}
+      ]
+    },
+    {
+      "_scenario": "Energy star rating missing from every source: compliance must be UNKNOWN, not assumed.",
+      "manufacturer": "Ventrix Demo Industries (sample)",
+      "model": "FAN-450E",
+      "name": "Ventrix FAN-450E Industrial Exhaust Fan 450 mm",
+      "category": "industrial fan",
+      "sources": [
+        {"type": "manufacturer_website", "url": "https://ventrix.sample.invalid/products/fan-450e", "excerpt": "FAN-450E exhaust fan"}
+      ],
+      "specs": [
+        {"name": "power", "value_raw": "70 W", "value_numeric": 70, "unit": "W",
+         "source": {"type": "manufacturer_website", "url": "https://ventrix.sample.invalid/products/fan-450e", "excerpt": "Power: 70 W"}},
+        {"name": "sweep_size", "value_raw": "450 mm", "value_numeric": 450, "unit": "mm",
+         "source": {"type": "manufacturer_website", "url": "https://ventrix.sample.invalid/products/fan-450e", "excerpt": "Sweep: 450 mm"}},
+        {"name": "warranty_months", "value_raw": "3 years", "value_numeric": 36, "unit": "months",
+         "source": {"type": "manufacturer_website", "url": "https://ventrix.sample.invalid/products/fan-450e", "excerpt": "Warranty: 3 years"}}
+      ],
+      "quotations": [
+        {"supplier": "prosite", "unit_price": 1690, "price_includes_tax": false, "tax_rate_percent": 18,
+         "delivery_charge": 1500, "delivery_days": 12, "warranty_months": 36, "observed_at": "2026-11-26T11:00:00+00:00",
+         "source": {"type": "supplier_website", "url": "https://prosite.sample.invalid/fans/fan-450e", "excerpt": "Rs. 1,690 + GST", "retrieved_at": "2026-11-26T11:00:00+00:00"}}
+      ]
+    },
+    {
+      "_scenario": "Compliant and cheap, sold by a supplier with no GSTIN on record (vendor verification should flag).",
+      "manufacturer": "Zephora Demo Motors (sample)",
+      "model": "BL-EX300",
+      "name": "Zephora BL-EX300 Industrial Exhaust Fan 300 mm",
+      "category": "industrial fan",
+      "datasheet_url": "https://zephora.sample.invalid/docs/bl-ex300.pdf",
+      "sources": [
+        {"type": "manufacturer_datasheet", "url": "https://zephora.sample.invalid/docs/bl-ex300.pdf", "page": 1, "excerpt": "BL-EX300 exhaust fan datasheet"}
+      ],
+      "specs": [
+        {"name": "power", "value_raw": "45 W", "value_numeric": 45, "unit": "W",
+         "source": {"type": "manufacturer_datasheet", "url": "https://zephora.sample.invalid/docs/bl-ex300.pdf", "page": 1, "excerpt": "Power: 45 W"}},
+        {"name": "sweep_size", "value_raw": "300 mm", "value_numeric": 300, "unit": "mm",
+         "source": {"type": "manufacturer_datasheet", "url": "https://zephora.sample.invalid/docs/bl-ex300.pdf", "page": 1, "excerpt": "Sweep: 300 mm"}},
+        {"name": "air_delivery", "value_raw": "40 CMM", "value_numeric": 40, "unit": "CMM",
+         "source": {"type": "manufacturer_datasheet", "url": "https://zephora.sample.invalid/docs/bl-ex300.pdf", "page": 1, "excerpt": "Air delivery: 40 CMM"}},
+        {"name": "energy_star_rating", "value_raw": "5 Star", "value_numeric": 5, "unit": "star",
+         "source": {"type": "manufacturer_datasheet", "url": "https://zephora.sample.invalid/docs/bl-ex300.pdf", "page": 1, "excerpt": "BEE 5 Star"}},
+        {"name": "warranty_months", "value_raw": "3 years", "value_numeric": 36, "unit": "months",
+         "source": {"type": "manufacturer_datasheet", "url": "https://zephora.sample.invalid/docs/bl-ex300.pdf", "page": 2, "excerpt": "Warranty: 3 years"}}
+      ],
+      "quotations": [
+        {"supplier": "quickair", "unit_price": 1250, "price_includes_tax": false, "tax_rate_percent": 18,
+         "delivery_charge": 0, "delivery_days": 5, "warranty_months": 36, "observed_at": "2026-11-27T09:00:00+00:00",
+         "source": {"type": "supplier_website", "url": "https://quickair.sample.invalid/bl-ex300", "excerpt": "Rs. 1,250 + GST, free delivery", "retrieved_at": "2026-11-27T09:00:00+00:00"}}
+      ]
+    }
+  ]
+}

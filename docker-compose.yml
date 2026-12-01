@@ -1,0 +1,57 @@
+# Full stack: PostgreSQL (with the pgvector extension available) + API + web app [+ MCP over HTTP].
+#   docker compose up --build                 -> web app on http://localhost:8080, API on :8000
+#   docker compose --profile mcp up --build   -> also the MCP server on :8765 (needs MCP_API_KEY in .env)
+# Secrets and settings come from .env (copy .env.example). DATABASE_URL is overridden here to use the db container.
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: procure
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-procure-dev-only}
+      POSTGRES_DB: procurement
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U procure -d procurement"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["api"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://procure:${POSTGRES_PASSWORD:-procure-dev-only}@db:5432/procurement
+      CORS_ORIGINS: '["http://localhost:8080"]'
+    volumes:
+      - uploads:/app/storage/uploads
+      - gem_exports:/app/storage/gem_exports
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        VITE_API_KEY: ${API_KEY:-change-me-dev-key}
+    depends_on: [backend]
+    ports: ["8080:80"]
+
+  mcp:
+    profiles: ["mcp"]
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["mcp"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://procure:${POSTGRES_PASSWORD:-procure-dev-only}@db:5432/procurement
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8765:8765"]
+
+volumes:
+  pgdata:
+  uploads:
+  gem_exports:

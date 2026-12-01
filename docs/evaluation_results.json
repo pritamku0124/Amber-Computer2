@@ -1,0 +1,343 @@
+{
+  "generated": "2026-12-01 08:18 UTC",
+  "machine": "Windows 11, Python 3.14.10",
+  "synthetic": {
+    "documents": 6,
+    "extraction": {
+      "per_document": {
+        "lx_fl100.pdf": {
+          "truth": 5,
+          "correct": 4,
+          "extracted": 4,
+          "missed": [
+            "voltage"
+          ],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "lx_fl150.pdf": {
+          "truth": 3,
+          "correct": 3,
+          "extracted": 3,
+          "missed": [],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "bv_fl100.pdf": {
+          "truth": 3,
+          "correct": 1,
+          "extracted": 1,
+          "missed": [
+            "ip_rating",
+            "warranty_months"
+          ],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "nb200.pdf": {
+          "truth": 3,
+          "correct": 3,
+          "extracted": 3,
+          "missed": [],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        }
+      },
+      "recall": 0.786,
+      "precision": 1.0,
+      "unsupported_values": 0
+    },
+    "identification": {
+      "datasheets_correct": 4,
+      "datasheets": 4,
+      "distinct_products_after_merge": 5,
+      "distinct_products_truth": 5
+    },
+    "quotations": {
+      "found": 6,
+      "expected": 6,
+      "field_accuracy": 1.0,
+      "errors": []
+    },
+    "injection_flagged": "1/1",
+    "compliance": {
+      "verdict_accuracy": 0.8,
+      "got": {
+        "LXFL100": "eligible",
+        "LXFL150": "eligible",
+        "BVFL100": "needs_review",
+        "NB200": "rejected",
+        "BVFL150": "needs_review"
+      },
+      "truth": {
+        "LXFL100": "eligible",
+        "LXFL150": "eligible",
+        "BVFL100": "eligible",
+        "BVFL150": "needs_review",
+        "NB200": "rejected"
+      }
+    },
+    "conflicts": {
+      "expected_found": [
+        "LXFL100.power"
+      ],
+      "expected_missed": [],
+      "unexpected": []
+    },
+    "cost": {
+      "accuracy": 1.0,
+      "rows_checked": 6,
+      "errors": []
+    },
+    "recommendation": {
+      "recommended": "BVFL100",
+      "truth": "BVFL100",
+      "correct": true,
+      "status": "provisional",
+      "provisional_reasons": [
+        "compliance unconfirmed for ['ip_rating >= 65 IP']"
+      ],
+      "non_compliant_product_recommended": false
+    },
+    "traceability": {
+      "decided_evidence": 24,
+      "traceable": 24,
+      "rate": 1.0
+    },
+    "timing_ms": {
+      "document_extraction": 161.3,
+      "analysis_pipeline": 4.6
+    }
+  },
+  "real": {
+    "retrieved": "2026-12-01",
+    "pages": [
+      {
+        "set": "dev",
+        "url": "https://lntsufin.com/product/crompton-450-mm-350-w-exhaust-fans-exhd450-4-1-6120-cmh/16735-6020",
+        "fetch_and_extract_ms": 585,
+        "errors": [],
+        "identification": "('Crompton', 'EXHD450-4-1')",
+        "identification_ok": true,
+        "specs": {
+          "truth": 6,
+          "correct": 6,
+          "extracted": 6,
+          "missed": [],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "price": {
+          "truth": null,
+          "got": null,
+          "ok": true
+        }
+      },
+      {
+        "set": "dev",
+        "url": "https://havells.com/turboforce-dx-hd-exhaust-fan-fhehdnxgry18.html",
+        "fetch_and_extract_ms": 657,
+        "errors": [],
+        "identification": "needed the manufacturer hint (page names no brand)",
+        "identification_ok": false,
+        "specs": {
+          "truth": 5,
+          "correct": 5,
+          "extracted": 5,
+          "missed": [],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "price": {
+          "truth": 4849,
+          "got": 4849.0,
+          "ok": true
+        }
+      },
+      {
+        "set": "test",
+        "url": "https://www.crompton.co.in/products/crompton-hdef-exhaust-fan",
+        "fetch_and_extract_ms": 903,
+        "errors": [],
+        "identification": "correct refusal (no model on page)",
+        "identification_ok": true,
+        "specs": {
+          "truth": 6,
+          "correct": 4,
+          "extracted": 4,
+          "missed": [
+            "power",
+            "sweep_size"
+          ],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "price": {
+          "truth": 8499,
+          "got": 8499.0,
+          "ok": true
+        }
+      },
+      {
+        "set": "test",
+        "url": "https://lntsufin.com/product/crompton-exhd450-4-3-450-mm-4-blades-410-w-exhaust-fans/17656-941",
+        "fetch_and_extract_ms": 472,
+        "errors": [],
+        "identification": "('Crompton', 'EXHD450-4-3')",
+        "identification_ok": true,
+        "specs": {
+          "truth": 5,
+          "correct": 5,
+          "extracted": 5,
+          "missed": [],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "price": {
+          "truth": null,
+          "got": null,
+          "ok": true
+        }
+      },
+      {
+        "set": "test",
+        "url": "https://lntsufin.com/product/technotech-ef1-450-mm-6-blades-372-w-exhaust-fans/17195-930",
+        "fetch_and_extract_ms": 1865,
+        "errors": [],
+        "identification": "('Technotech', 'EF1')",
+        "identification_ok": true,
+        "specs": {
+          "truth": 5,
+          "correct": 5,
+          "extracted": 5,
+          "missed": [],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "price": {
+          "truth": null,
+          "got": null,
+          "ok": true
+        }
+      },
+      {
+        "set": "test",
+        "url": "https://lntsufin.com/product/epc-450-mm-370-w-exhaust-fans-epc-18-ex-6800-cmh/15806-294",
+        "fetch_and_extract_ms": 1989,
+        "errors": [],
+        "identification": "('EPC', 'epc/18/ex')",
+        "identification_ok": true,
+        "specs": {
+          "truth": 6,
+          "correct": 6,
+          "extracted": 6,
+          "missed": [],
+          "wrong": [],
+          "extra": [],
+          "unsupported": []
+        },
+        "price": {
+          "truth": null,
+          "got": null,
+          "ok": true
+        }
+      }
+    ],
+    "test": {
+      "pages": 4,
+      "identification_ok": 4,
+      "spec_recall": 0.909,
+      "spec_precision": 1.0,
+      "unsupported_values": 0,
+      "price_ok": 4
+    },
+    "dev": {
+      "pages": 2,
+      "identification_ok": 1,
+      "spec_recall": 1.0,
+      "spec_precision": 1.0,
+      "unsupported_values": 0,
+      "price_ok": 2
+    }
+  },
+  "performance": {
+    "runs": 20,
+    "end_to_end_ms": {
+      "p50": 4.6,
+      "p95": 7.1,
+      "max": 7.1
+    },
+    "per_agent_ms_p50": {
+      "bid_comparison": 0,
+      "delivery_risk": 0,
+      "product_discovery": 2,
+      "product_recommendation": 0,
+      "product_verification": 0,
+      "specification_compliance": 0,
+      "vendor_verification": 0
+    },
+    "note": "in-process, sample catalogue, no network, SQLite not involved; real web fetches add seconds"
+  },
+  "mcp": {
+    "startup_ms": 1776,
+    "calls": 30,
+    "correct": 30,
+    "reliability": 1.0,
+    "per_tool": {
+      "search_products": {
+        "calls": 5,
+        "correct": 5,
+        "median_ms": 71.1
+      },
+      "recommend_product": {
+        "calls": 5,
+        "correct": 5,
+        "median_ms": 153.9
+      },
+      "get_product_sources": {
+        "calls": 5,
+        "correct": 5,
+        "median_ms": 17.6
+      },
+      "check_compliance": {
+        "calls": 5,
+        "correct": 5,
+        "median_ms": 60.7
+      },
+      "assess_delivery_risk": {
+        "calls": 5,
+        "correct": 5,
+        "median_ms": 60.2
+      },
+      "recommend_product (invalid)": {
+        "calls": 1,
+        "correct": 1,
+        "median_ms": 9.0
+      },
+      "search_products (invalid)": {
+        "calls": 2,
+        "correct": 2,
+        "median_ms": 6.0
+      },
+      "get_product_sources (invalid)": {
+        "calls": 1,
+        "correct": 1,
+        "median_ms": 8.9
+      },
+      "assess_vendor (invalid)": {
+        "calls": 1,
+        "correct": 1,
+        "median_ms": 10.2
+      }
+    }
+  }
+}

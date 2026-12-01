@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Design tokens: navy/charcoal sidebar, neutral surfaces, blue/cyan accents. */
+@theme {
+  --color-navy-950: #0b1220;
+  --color-navy-900: #0f1a2e;
+  --color-navy-800: #17233b;
+  --color-navy-700: #22314f;
+  --color-accent-600: #0e7fc0;
+  --color-accent-500: #1199d9;
+  --color-accent-400: #22b8e8;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+/* Numbers in tables line up when digits have equal width. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
